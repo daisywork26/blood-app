@@ -3,6 +3,8 @@
   --card:#ffffff;
   --accent:#2b7aee;
   --muted:#666;
+  --text:#111;
+  --badge-bg:#f1f5ff;
 }
 *{box-sizing:border-box}
 body{font-family:Segoe UI, Roboto, "Noto Sans", sans-serif;background:var(--bg);margin:0;padding:20px}
@@ -21,3 +23,25 @@ button#clearBtn{background:#e74c3c}
 .badge{background:#f1f5ff;color:var(--accent);padding:4px 8px;border-radius:999px;font-weight:600}
 
 @media (max-width:600px){.row{flex-direction:column}}
+
+/* Dark theme variables and toolbar */
+[data-theme="dark"]{
+  --bg:#0b1020;
+  --card:#0f1724;
+  --accent:#71a7ff;
+  --muted:#9aa3b2;
+  --text:#e6eef9;
+  --badge-bg:#16325a;
+}
+
+body{color:var(--text);transition:background .2s,color .2s}
+.container{background:var(--card)}
+.badge{background:var(--badge-bg);color:var(--accent)}
+
+.toolbar{display:flex;justify-content:flex-end;margin-bottom:12px}
+.theme-toggle label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:0.95rem}
+.theme-toggle input{width:0;height:0;opacity:0}
+.theme-toggle:before{content:'';display:inline-block;width:42px;height:24px;background:#ddd;border-radius:999px;position:relative}
+.theme-toggle:after{content:'';position:relative;margin-left:-34px;display:inline-block;width:18px;height:18px;background:white;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,0.15);transform:translateX(4px);transition:transform .2s}
+[data-theme="dark"] .theme-toggle:before{background:#22324a}
+[data-theme="dark"] .theme-toggle:after{transform:translateX(20px);background:#92b7ff}

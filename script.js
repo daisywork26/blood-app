@@ -96,3 +96,31 @@ clearBtn.addEventListener('click', ()=>{
 
 // 初始渲染
 renderEntries();
+
+// Theme support
+const THEME_KEY = 'theme_pref_v1';
+const themeToggle = document.getElementById('themeToggle');
+function applyTheme(t){
+  if(t === 'dark') document.documentElement.setAttribute('data-theme','dark');
+  else document.documentElement.removeAttribute('data-theme');
+}
+function loadTheme(){
+  try{
+    const stored = localStorage.getItem(THEME_KEY);
+    if(stored) return stored;
+  }catch(e){}
+  return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+}
+function initTheme(){
+  const t = loadTheme();
+  applyTheme(t);
+  if(themeToggle){
+    themeToggle.checked = t === 'dark';
+    themeToggle.addEventListener('change', e=>{
+      const nt = e.target.checked ? 'dark' : 'light';
+      applyTheme(nt);
+      try{ localStorage.setItem(THEME_KEY, nt); }catch(e){}
+    });
+  }
+}
+initTheme();
